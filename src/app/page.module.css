@@ -1,0 +1,506 @@
+/* 렙업 안내 페이지 — 채널 영상과 같은 흰 바탕 + 쿨그레이 모눈.
+   globals.css(AVOCA 법적 문서용 어두운 테마)를 이 페이지 안에서만 덮어쓴다. */
+
+.page {
+  --paper: #ffffff;
+  --ink: #121620;
+  --muted: #5b6472;
+  --line: #d3d8e0;
+  --grid: #e3e7ed;
+  --card: #ffffff;
+  --soft: #f4f6f9;
+  --blue: #2f6bd6;
+  --orange: #e4572e;
+  --accent: var(--ink);
+
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --paper: #0a0d14;
+    --ink: #e8ecf4;
+    --muted: #8b96a9;
+    --line: #2b3447;
+    --grid: #161c28;
+    --card: #10151f;
+    --soft: #161d2b;
+    --blue: #5b9bff;
+    --orange: #ff7a52;
+  }
+}
+
+/* 스크롤 끝에서 비치는 바탕도 페이지 색으로 */
+:global(html):has(.page),
+:global(body):has(.page) {
+  background: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :global(html):has(.page),
+  :global(body):has(.page) {
+    background: #0a0d14;
+  }
+}
+
+/* globals.css의 p · h · a 규칙(색 · 여백)을 지운다. :where로 특이성을 클래스 하나(0,1,0)에 맞춰
+   아래 클래스 규칙이 순서대로 이기게 한다. */
+.page :where(p, h1, h2, h3) {
+  margin: 0;
+  color: inherit;
+  line-height: inherit;
+}
+
+.page :where(a) {
+  color: inherit;
+}
+
+.page :lang(ja) {
+  font-family: 'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
+}
+
+.lead strong {
+  font-weight: 700;
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── 상단 줄 ── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav a:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+
+.nav .navContact,
+.nav .navContact:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.nav .navContact:hover {
+  opacity: 0.85;
+}
+
+/* ── 첫 화면 ── */
+.hero {
+  position: relative;
+  padding: 88px 0 72px;
+}
+
+/* 모눈은 뒤 층에만 — 아래로 갈수록 흐려지는 마스크가 글자에 걸리지 않게 */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  pointer-events: none;
+}
+
+.hero .inner {
+  position: relative;
+}
+
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.heroTitle {
+  font-size: clamp(2rem, 5.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+}
+
+.lead {
+  max-width: 640px;
+  font-size: 1.125rem;
+}
+
+.leadEn {
+  max-width: 640px;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.notice {
+  max-width: 640px;
+  margin-top: 40px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.notice p {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.noticeTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+/* ── 채널 카드 ── */
+.channels {
+  padding: 8px 0 80px;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  scroll-margin-top: 84px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.monya {
+  --accent: var(--blue);
+}
+
+.waenya {
+  --accent: var(--orange);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.emblem {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background-color: var(--soft);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.emblemSvg {
+  height: 40px;
+  width: auto;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.cardTitle {
+  min-width: 0;
+}
+
+.wordmark {
+  display: block;
+  height: 34px;
+  width: auto;
+  max-width: 100%;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.accentStroke {
+  stroke: var(--accent);
+}
+
+.accentText {
+  color: var(--accent);
+}
+
+.kind {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tagline {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.about {
+  color: var(--muted);
+  font-size: 0.96875rem;
+  margin-bottom: 28px;
+}
+
+.listTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.langList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.langList li {
+  border-bottom: 1px solid var(--line);
+}
+
+.langRow,
+.insta {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+  margin: 0 -10px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
+}
+
+.langRow:hover,
+.insta:hover {
+  background: var(--soft);
+}
+
+.langLabel {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.langMain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  min-width: 0;
+}
+
+.langName {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.langHandle {
+  font-size: 0.875rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.langRow:hover .arrow,
+.insta:hover .arrow {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+.insta {
+  margin-top: 16px;
+}
+
+/* ── 문의 ── */
+.contact {
+  padding: 72px 0 88px;
+  border-top: 1px solid var(--line);
+  background: var(--soft);
+  scroll-margin-top: 60px;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.contactText {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.mail {
+  display: inline-block;
+  font-size: clamp(1.5rem, 4.4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  border-bottom: 3px solid var(--blue);
+  padding-bottom: 2px;
+  overflow-wrap: anywhere;
+  transition: color 0.15s ease;
+}
+
+.mail:hover {
+  color: var(--blue);
+}
+
+.contactEn {
+  margin-top: 20px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* ── 바닥글 ── */
+.footer {
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.footer .inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+/* ── 좁은 화면 ── */
+@media (max-width: 860px) {
+  .cardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .inner {
+    padding: 0 16px;
+  }
+
+  .nav a:not(.navContact) {
+    display: none;
+  }
+
+  .hero {
+    padding: 56px 0 48px;
+  }
+
+  .lead {
+    font-size: 1.0625rem;
+  }
+
+  .card {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .emblem {
+    width: 64px;
+    height: 64px;
+  }
+
+  .emblemSvg {
+    height: 34px;
+  }
+
+  .wordmark {
+    height: 28px;
+  }
+
+  .tagline {
+    font-size: 1.125rem;
+  }
+
+  .langRow,
+  .insta {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px 8px;
+    margin: 0 -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition: none !important;
+  }
+}
